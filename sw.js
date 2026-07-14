@@ -1,4 +1,4 @@
-const CACHE_NAME = 'preo-tracker-v4';
+const CACHE_NAME = 'preo-tracker-v5';
 const ASSETS = [
   './',
   './index.html',

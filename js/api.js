@@ -30,7 +30,8 @@ let PRODUCTS = [];
 let CURRENT_UNIT = 'all';
 
 async function loadData() {
-  document.getElementById('orders-container').innerHTML = '<div class="loading-state">Memuat data dari server...</div>';
+  const container = document.getElementById('orders-container');
+  if (container) container.innerHTML = '<div class="loading-state">Memuat data dari server...</div>';
   try {
     const [ordersResult, productsResult] = await Promise.all([
       fetchAPI('getOrders'),
@@ -43,6 +44,9 @@ async function loadData() {
     renderOrders();
     updateStats();
   } catch (error) {
-    document.getElementById('orders-container').innerHTML = '<div class="loading-state" style="color:red">Gagal memuat data. Periksa koneksi internet.</div>';
+    const container = document.getElementById('orders-container');
+    if (container) {
+      container.innerHTML = '<div class="loading-state" style="color:red">Gagal memuat data. Periksa koneksi internet.</div>';
+    }
   }
 }
