@@ -1,0 +1,23 @@
+{
+  "name": "PreOrder Tracker - Dapur Keluarga",
+  "short_name": "PreOrder Tracker",
+  "description": "Aplikasi pencatatan pesanan harian untuk usaha rumahan.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#ff6b6b",
+  "icons": [
+    {
+      "src": "assets/icon-192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
