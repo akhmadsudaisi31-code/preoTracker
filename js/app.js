@@ -7,7 +7,7 @@ function enterApp(unit) {
   CURRENT_UNIT = unit;
   
   // Set header title
-  const title = unit === 'A' ? '🧆 Camilan Arab' : '🍲 Dapoer Hot';
+  const title = unit === 'A' ? '🧆 مطبخ رشيده' : '🍲 Dapoer Hot';
   const subtitle = unit === 'A' ? 'Usaha Mertua' : 'Usaha Ibu';
   document.getElementById('header-title').textContent = title;
   document.getElementById('header-subtitle').textContent = subtitle;
@@ -80,7 +80,7 @@ function renderOrders() {
   
   filtered.forEach(o => {
     const itemsHtml = (o.items || []).map(i => `<p>${i.qty}x ${i.nama_produk}</p>`).join('');
-    const unitName = o.seller_id === 'A' ? 'Camilan Arab' : 'Dapoer Hot';
+    const unitName = o.seller_id === 'A' ? 'مطبخ رشيده' : 'Dapoer Hot';
     
     html += `
       <div class="order-card" onclick="openDetailModal('${o.order_id}')" style="cursor:pointer;" title="Klik untuk lihat detail">
@@ -110,7 +110,7 @@ function openDetailModal(orderId) {
   const order = ORDERS.find(o => o.order_id === orderId);
   if (!order) return;
   
-  const unitName = order.seller_id === 'A' ? 'Camilan Arab (Mertua)' : 'Dapoer Hot (Ibu)';
+  const unitName = order.seller_id === 'A' ? 'مطبخ رشيده (Mertua)' : 'Dapoer Hot (Ibu)';
   const itemsHtml = (order.items || []).map(i => `
     <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:14px;">
       <span>${i.qty}x ${i.nama_produk}</span>
