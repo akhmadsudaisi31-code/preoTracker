@@ -8,9 +8,8 @@ function enterApp(unit) {
   
   // Set header title
   const title = unit === 'A' ? '🧆 مطبخ رشيده' : '🍲 Dapoer Hot';
-  const subtitle = unit === 'A' ? 'Usaha Mertua' : 'Usaha Ibu';
   document.getElementById('header-title').textContent = title;
-  document.getElementById('header-subtitle').textContent = subtitle;
+  document.getElementById('header-subtitle').textContent = '';
   
   // Update UI
   document.getElementById('entry-screen').classList.add('hide');
@@ -110,7 +109,7 @@ function openDetailModal(orderId) {
   const order = ORDERS.find(o => o.order_id === orderId);
   if (!order) return;
   
-  const unitName = order.seller_id === 'A' ? 'مطبخ رشيده (Mertua)' : 'Dapoer Hot (Ibu)';
+  const unitName = order.seller_id === 'A' ? 'مطبخ رشيده' : 'Dapoer Hot';
   const itemsHtml = (order.items || []).map(i => `
     <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:14px;">
       <span>${i.qty}x ${i.nama_produk}</span>
