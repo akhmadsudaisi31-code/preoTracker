@@ -1,4 +1,4 @@
-const API_URL = "https://script.google.com/macros/s/AKfycbwW8GqZzaf3lgXROtSvjRVOlgAnzBD99WVcqVs1oRUkpbZh2pFpDPEw3NUsac6ib_edrw/exec"; // URL dari Web App Google Apps Script
+const API_URL = "https://script.google.com/macros/s/AKfycbwW8GqZzaf3IgXROtSvjRVOlgAnzBD99WVcqVs1oRUkpbZh2pFpDPEw3NUsaC6ib_edrw/exec"; // URL dari Web App Google Apps Script
 
 async function fetchAPI(action, payload = {}) {
   try {

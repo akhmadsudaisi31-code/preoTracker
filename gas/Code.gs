@@ -28,6 +28,10 @@ function handleRequest(e) {
       return response(getProducts());
     } else if (action === "saveProduct") {
       return response(saveProduct(e.parameter));
+    } else if (action === "updateProduct") {
+      return response(updateProduct(e.parameter));
+    } else if (action === "deleteProduct") {
+      return response(deleteProduct(e.parameter));
     } else {
       return response({ status: "error", message: "Action not found" }, 400);
     }
@@ -168,4 +172,32 @@ function updateOrderStatus(data) {
     }
   }
   return { status: "error", message: "Order not found" };
+}
+
+function updateProduct(data) {
+  const sheet = getSheet("Products");
+  const values = sheet.getDataRange().getValues();
+  
+  for (let i = 1; i < values.length; i++) {
+    if (values[i][0] === data.product_id) { // product_id is column A
+      if (data.nama_produk) sheet.getRange(i + 1, 3).setValue(data.nama_produk); // Col C
+      if (data.harga) sheet.getRange(i + 1, 4).setValue(data.harga); // Col D
+      if (data.satuan !== undefined) sheet.getRange(i + 1, 5).setValue(data.satuan); // Col E
+      return { status: "success" };
+    }
+  }
+  return { status: "error", message: "Product not found" };
+}
+
+function deleteProduct(data) {
+  const sheet = getSheet("Products");
+  const values = sheet.getDataRange().getValues();
+  
+  for (let i = 1; i < values.length; i++) {
+    if (values[i][0] === data.product_id) { // product_id is column A
+      sheet.deleteRow(i + 1);
+      return { status: "success" };
+    }
+  }
+  return { status: "error", message: "Product not found" };
 }

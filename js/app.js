@@ -201,8 +201,12 @@ function renderMenu() {
           <div style="font-weight:700; font-size:16px;">${p.nama_produk}</div>
           <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Satuan: ${p.satuan || '-'}</div>
         </div>
-        <div style="font-weight:700; color:var(--primary-dark);">
-          ${formatRp(p.harga)}
+        <div style="text-align:right;">
+          <div style="font-weight:700; color:var(--primary-dark); margin-bottom:8px;">
+            ${formatRp(p.harga)}
+          </div>
+          <button class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openMenuModal('${p.product_id}')">Edit</button>
+          <button class="btn btn-outline" style="padding:4px 8px; font-size:11px; border-color:var(--danger); color:var(--danger);" onclick="hapusMenu('${p.product_id}')">Hapus</button>
         </div>
       </div>
     `;
@@ -210,15 +214,29 @@ function renderMenu() {
   container.innerHTML = html;
 }
 
-function openMenuModal() {
-  document.getElementById('input-menu-nama').value = '';
-  document.getElementById('input-menu-harga').value = '';
-  document.getElementById('input-menu-satuan').value = '';
+let editingProductId = null;
+
+function openMenuModal(productId = null) {
+  editingProductId = productId;
+  const title = document.querySelector('#modal-menu .modal-title');
+  if (title) title.innerText = productId ? 'Edit Menu' : 'Tambah Menu Baru';
+  
+  if (productId) {
+    const p = PRODUCTS.find(x => x.product_id === productId);
+    document.getElementById('input-menu-nama').value = p ? p.nama_produk : '';
+    document.getElementById('input-menu-harga').value = p ? p.harga : '';
+    document.getElementById('input-menu-satuan').value = p ? (p.satuan || '') : '';
+  } else {
+    document.getElementById('input-menu-nama').value = '';
+    document.getElementById('input-menu-harga').value = '';
+    document.getElementById('input-menu-satuan').value = '';
+  }
   document.getElementById('modal-menu').classList.remove('hide');
 }
 
 function closeMenuModal() {
   document.getElementById('modal-menu').classList.add('hide');
+  editingProductId = null;
 }
 
 async function simpanMenu() {
@@ -232,11 +250,12 @@ async function simpanMenu() {
   }
   
   const btn = document.querySelector('#modal-menu .btn-primary');
+  const originalBtnText = btn.innerHTML;
   btn.innerHTML = "Menyimpan...";
   btn.disabled = true;
   
-  const newProduct = {
-    product_id: CURRENT_UNIT + Date.now(),
+  const productData = {
+    product_id: editingProductId || (CURRENT_UNIT + Date.now()),
     seller_id: CURRENT_UNIT,
     nama_produk: nama,
     harga: harga,
@@ -245,22 +264,53 @@ async function simpanMenu() {
   
   if (API_URL !== "GANTI_DENGAN_URL_WEB_APP_ANDA") {
     try {
-      await fetchAPI('saveProduct', newProduct);
-      PRODUCTS.push(newProduct);
+      const action = editingProductId ? 'updateProduct' : 'saveProduct';
+      await fetchAPI(action, productData);
+      
+      if (editingProductId) {
+        const idx = PRODUCTS.findIndex(x => x.product_id === editingProductId);
+        if (idx !== -1) PRODUCTS[idx] = productData;
+      } else {
+        PRODUCTS.push(productData);
+      }
+      
       renderMenu();
       closeMenuModal();
     } catch (e) {
       alert("Gagal menyimpan menu ke server");
+    } finally {
+      btn.innerHTML = originalBtnText;
+      btn.disabled = false;
     }
   } else {
-    // Mock save
-    PRODUCTS.push(newProduct);
+    if (editingProductId) {
+      const idx = PRODUCTS.findIndex(x => x.product_id === editingProductId);
+      if (idx !== -1) PRODUCTS[idx] = productData;
+    } else {
+      PRODUCTS.push(productData);
+    }
     renderMenu();
     closeMenuModal();
+    btn.innerHTML = originalBtnText;
+    btn.disabled = false;
   }
+}
+
+async function hapusMenu(productId) {
+  if (!confirm("Apakah Anda yakin ingin menghapus menu ini?")) return;
   
-  btn.innerHTML = "Simpan Menu";
-  btn.disabled = false;
+  if (API_URL !== "GANTI_DENGAN_URL_WEB_APP_ANDA") {
+    try {
+      await fetchAPI('deleteProduct', { product_id: productId });
+      PRODUCTS = PRODUCTS.filter(p => p.product_id !== productId);
+      renderMenu();
+    } catch (e) {
+      alert("Gagal menghapus menu di server");
+    }
+  } else {
+    PRODUCTS = PRODUCTS.filter(p => p.product_id !== productId);
+    renderMenu();
+  }
 }
 
 // Modal Logic
